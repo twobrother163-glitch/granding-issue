@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quality Concern Letter - Futuristic Light Theme</title>
+    <style>
+        /* --------------------------------------
+           Global & Background (Light Holographic Future)
+        --------------------------------------- */
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #FFF0F5 0%, #F4E8FB 50%, #EBF4FC 100%);
+            background-attachment: fixed;
+            color: #2C1B3D; 
+            line-height: 1.7;
+            overflow-x: hidden; 
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background-image: radial-gradient(rgba(138, 21, 114, 0.1) 1px, transparent 1px);
+            background-size: 25px 25px; 
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10; 
+        }
+
+        /* --------------------------------------
+           WOW TECH: Interactive Glowing Cursor
+        --------------------------------------- */
+        .cursor-glow {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(214, 34, 166, 0.08) 0%, rgba(0, 191, 255, 0.05) 40%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            filter: blur(30px);
+            transition: opacity 0.3s ease;
+        }
+
+        /* --------------------------------------
+           FLOATING BACKGROUND SHAPES
+        --------------------------------------- */
+        .bg-shapes-wrapper {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: 0;
+            pointer-events: none; 
+            overflow: hidden;
+        }
+
+        .bg-item {
+            position: absolute;
+            opacity: 0.25; 
+            animation: floatMove linear infinite, colorCycle 20s linear infinite;
+        }
+
+        .bg-shape svg { width: 120px; height: 120px; }
+        .bg-logo {
+            font-size: 3rem;
+            font-weight: 900;
+            line-height: 0.9;
+            text-align: center;
+            text-transform: lowercase;
+        }
+
+        @keyframes floatMove {
+            0%   { transform: translate(0, 0) rotate(0deg); }
+            33%  { transform: translate(30px, -50px) rotate(120deg); }
+            66%  { transform: translate(-30px, 50px) rotate(240deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
+        }
+
+        @keyframes colorCycle {
+            0%   { color: #FF007F; } /* Bright Pink */
+            11%  { color: #00C9A7; } /* Neon Green/Cyan */
+            22%  { color: #005BEA; } /* Future Blue */
+            33%  { color: #8A2BE2; } /* Purple */
+            44%  { color: #FFB300; } /* Gold */
+            55%  { color: #D2691E; } /* Brown/Bronze */
+            66%  { color: #900C3F; } /* Maroon */
+            77%  { color: #00E5FF; } /* Cyan */
+            88%  { color: #FF1493; } /* Deep Pink */
+            100% { color: #8892B0; } /* Silver/Steel */
+        }
+
+        .bg-item:nth-child(1)  { top: 5%;   left: -5%;  animation-duration: 25s, 20s; animation-delay: 0s, 0s;   transform: scale(0.8); }
+        .bg-item:nth-child(2)  { top: 15%;  left: 20%;  animation-duration: 28s, 20s; animation-delay: -2s, -3s; transform: scale(1.1); }
+        .bg-item:nth-child(3)  { top: 8%;   left: 45%;  animation-duration: 22s, 20s; animation-delay: -5s, -7s; transform: scale(0.9); }
+        .bg-item:nth-child(4)  { top: 20%;  left: 70%;  animation-duration: 30s, 20s; animation-delay: -1s, -12s; transform: scale(1.2); }
+        .bg-item:nth-child(5)  { top: 5%;   left: 90%;  animation-duration: 26s, 20s; animation-delay: -8s, -9s; transform: scale(0.7); }
+        .bg-item:nth-child(6)  { top: 35%;  left: 5%;   animation-duration: 24s, 20s; animation-delay: -3s, -2s; transform: scale(1); }
+        .bg-item:nth-child(7)  { top: 40%;  left: 30%;  animation-duration: 29s, 20s; animation-delay: -7s, -6s; transform: scale(1.3); }
+        .bg-item:nth-child(8)  { top: 30%;  left: 55%;  animation-duration: 21s, 20s; animation-delay: -4s, -1s; transform: scale(0.8); }
+        .bg-item:nth-child(9)  { top: 45%;  left: 80%;  animation-duration: 27s, 20s; animation-delay: -9s, -5s; transform: scale(1.1); }
+        .bg-item:nth-child(10) { top: 25%;  left: 95%;  animation-duration: 31s, 20s; animation-delay: -2s, -18s; transform: scale(0.9); }
+        .bg-item:nth-child(11) { top: 60%;  left: 10%;  animation-duration: 23s, 20s; animation-delay: -6s, -4s; transform: scale(1.2); }
+        .bg-item:nth-child(12) { top: 55%;  left: 35%;  animation-duration: 28s, 20s; animation-delay: -1s, -17s; transform: scale(0.8); }
+        .bg-item:nth-child(13) { top: 70%;  left: 50%;  animation-duration: 25s, 20s; animation-delay: -8s, -3s; transform: scale(1); }
+        .bg-item:nth-child(14) { top: 65%;  left: 75%;  animation-duration: 29s, 20s; animation-delay: -3s, -9s; transform: scale(1.3); }
+        .bg-item:nth-child(15) { top: 50%;  left: 90%;  animation-duration: 22s, 20s; animation-delay: -5s, -2s; transform: scale(0.7); }
+        .bg-item:nth-child(16) { top: 85%;  left: 5%;   animation-duration: 30s, 20s; animation-delay: -9s, -16s; transform: scale(1.1); }
+        .bg-item:nth-child(17) { top: 80%;  left: 25%;  animation-duration: 26s, 20s; animation-delay: -2s, -1s; transform: scale(0.9); }
+        .bg-item:nth-child(18) { top: 90%;  left: 45%;  animation-duration: 24s, 20s; animation-delay: -7s, -8s; transform: scale(1.2); }
+        .bg-item:nth-child(19) { top: 85%;  left: 65%;  animation-duration: 28s, 20s; animation-delay: -4s, -15s; transform: scale(0.8); }
+        .bg-item:nth-child(20) { top: 75%;  left: 85%;  animation-duration: 21s, 20s; animation-delay: -1s, -3s; transform: scale(1); }
+
+        .bg-item:nth-child(21) { top: 10%;  left: 35%;  animation-duration: 32s, 20s; animation-delay: -5s, -11s; transform: scale(0.9) rotate(-15deg); }
+        .bg-item:nth-child(22) { top: 35%;  left: 75%;  animation-duration: 29s, 20s; animation-delay: -2s, -7s; transform: scale(1.2) rotate(10deg); }
+        .bg-item:nth-child(23) { top: 55%;  left: 15%;  animation-duration: 35s, 20s; animation-delay: -8s, -4s; transform: scale(0.8) rotate(-5deg); }
+        .bg-item:nth-child(24) { top: 80%;  left: 80%;  animation-duration: 27s, 20s; animation-delay: -3s, -9s; transform: scale(1.1) rotate(20deg); }
+        .bg-item:nth-child(25) { top: 85%;  left: 40%;  animation-duration: 31s, 20s; animation-delay: -6s, -14s; transform: scale(1) rotate(-10deg); }
+
+        /* --------------------------------------
+           Behind Banner Pink & Purple Backdrop
+        --------------------------------------- */
+        .banner-backdrop {
+            position: relative;
+            background: linear-gradient(135deg, rgba(214, 34, 166, 0.2) 0%, rgba(138, 21, 114, 0.2) 100%);
+            padding: 15px;
+            border-radius: 25px;
+            box-shadow: 0 0 50px rgba(214, 34, 166, 0.3), inset 0 0 20px rgba(255,255,255,0.5);
+            margin-bottom: 25px;
+        }
+
+        /* High-Quality Glossy Banner */
+        .banner-container {
+            width: 100%;
+            overflow: hidden;
+            background: linear-gradient(135deg, #8A1572 0%, #D622A6 100%);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(138, 21, 114, 0.4);
+            padding: 20px 0;
+            border: 1px solid rgba(255,255,255,0.4); 
+            position: relative;
+        }
+
+        .scroll-wrapper {
+            display: flex;
+            white-space: nowrap;
+            animation: scrollRightToLeft 12s linear infinite;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo-3d {
+            position: relative;
+            font-size: 4.5rem;
+            font-weight: 900;
+            color: #FFFFFF; 
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin: 0 50px;
+            text-shadow: 
+                0 1px 0 #E0E0E0,
+                0 2px 0 #CCCCCC,
+                0 3px 0 #B3B3B3,
+                0 4px 0 #999999,
+                0 5px 0 #808080,
+                0 6px 0 #666666,
+                0 15px 15px rgba(0,0,0,0.4); 
+        }
+
+        .logo-3d::after {
+            content: 'VINCI PLAY';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(120deg, transparent 20%, rgba(255,255,255,0.8) 50%, transparent 80%);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: textShine 3s linear infinite;
+            z-index: 3;
+        }
+
+        @keyframes textShine {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes scrollRightToLeft {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* --------------------------------------
+           Future UI Language Switcher
+        --------------------------------------- */
+        .lang-switcher {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .lang-btn {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px; 
+            border: 1px solid rgba(214, 34, 166, 0.4);
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: #8A1572;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 16px rgba(138, 21, 114, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            outline: none;
+        }
+
+        .lang-btn:hover {
+            transform: translateY(-4px);
+            background: #FFFFFF;
+            border-color: #D622A6;
+            box-shadow: 0 12px 24px rgba(214, 34, 166, 0.2);
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(135deg, #D622A6, #8A1572);
+            color: #FFFFFF;
+            transform: translateY(2px);
+            border-color: transparent;
+            box-shadow: 0 8px 16px rgba(138, 21, 114, 0.3);
+        }
+
+        /* --------------------------------------
+           HD Light Future Cards & Water Print
+        --------------------------------------- */
+        .card {
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 30px;
+            position: relative;
+            background: rgba(255, 255, 255, 0.75); 
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 10px 30px rgba(44, 27, 61, 0.08); 
+            transform-style: preserve-3d; 
+            transition: box-shadow 0.3s ease, transform 0.1s ease-out; 
+            overflow: hidden;
+            z-index: 1; /* Keeps card context above shapes */
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, #00C9A7, #005BEA, #8A2BE2, #FF1493, #FFB300);
+            background-size: 200% auto;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            animation: textShine 4s linear infinite;
+        }
+
+        /* VINCI PLAY WATER PRINT (Light Pink & Purple) */
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-15deg);
+            font-size: 7.5rem;
+            font-weight: 900;
+            white-space: nowrap;
+            /* Very light pink & purple gradient */
+            background: linear-gradient(135deg, rgba(214, 34, 166, 0.07) 0%, rgba(138, 21, 114, 0.07) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            z-index: 0;
+            pointer-events: none;
+            user-select: none;
+            letter-spacing: 8px;
+        }
+
+        .card:hover {
+            box-shadow: 0 20px 40px rgba(138, 21, 114, 0.15); 
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .card:hover::before {
+            opacity: 1; 
+        }
+
+        /* Ensure all inner content floats above the watermark */
+        .card > *:not(.watermark):not(.card::before) {
+            position: relative;
+            z-index: 2;
+        }
+
+        .card h2 {
+            margin-top: 0;
+            background: linear-gradient(135deg, #8A1572 0%, #D622A6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px dashed rgba(214, 34, 166, 0.3); 
+            padding-bottom: 15px;
+            transform: translateZ(20px); 
+        }
+
+        /* --------------------------------------
+           Inner Content & Text Colors
+        --------------------------------------- */
+        .lang-content {
+            display: none; 
+            font-size: 1.15rem;
+            color: #3D2B4D; 
+            letter-spacing: 0.3px;
+            transform: translateZ(10px); 
+            font-weight: 500;
+        }
+
+        strong {
+            color: #8A1572; 
+            font-weight: 800;
+        }
+
+        .image-box {
+            background: rgba(255, 255, 255, 0.6); 
+            border: 1px solid rgba(214, 34, 166, 0.3); 
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin: 25px 0;
+            transform: translateZ(15px); 
+            box-shadow: inset 0 4px 10px rgba(0,0,0,0.03);
+        }
+
+        .image-box img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+            margin: 0 auto 15px auto;
+            border: 1px solid #E0E0E0; 
+            box-shadow: 0 8px 24px rgba(44, 27, 61, 0.1);
+        }
+
+        .image-box p {
+            color: #D622A6; 
+            font-weight: bold;
+            margin: 5px 0;
+            font-size: 1.1rem;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        ul li {
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.5); 
+            border: 1px solid rgba(255, 255, 255, 1);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(44, 27, 61, 0.05);
+            border-left: 6px solid #D622A6; 
+            transition: all 0.3s ease;
+        }
+        ul li:hover {
+            background: #FFFFFF; 
+            border-left: 6px solid #8A1572; 
+            transform: translateX(5px) translateZ(15px);
+            box-shadow: 0 8px 16px rgba(138, 21, 114, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+<!-- Hidden SVGs for Background Shapes -->
+<svg style="display: none;">
+    <defs>
+        <g id="shape-triangle"><path d="M50 20 L80 80 L20 80 Z" fill="none" stroke="currentColor" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/></g>
+        <g id="shape-asterisk"><path d="M50 15 L50 85 M15 50 L85 50 M25 25 L75 75 M25 75 L75 25" stroke="currentColor" stroke-width="15" stroke-linecap="round"/></g>
+        <g id="shape-l"><path d="M25 20 L25 75 L80 75" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g id="shape-curve"><path d="M25 25 Q 85 50 25 85" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round"/></g>
+        <g id="shape-spiral"><path d="M60 40 A 10 10 0 1 0 40 40 A 20 20 0 1 1 60 60 A 30 30 0 0 0 20 20" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round"/></g>
+    </defs>
+</svg>
+
+<!-- Glowing Mouse Cursor -->
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- Floating Background Elements -->
+<div class="bg-shapes-wrapper">
+    <div class="bg-item bg-shape"><svg viewBox="0 0 100 100"><use href="#shape-triangle"></use></svg></div>
+    <div class="bg-item bg-shape"><svg viewBox="0 0 100 100"><use href="#shape-asterisk"></use></svg></div>
+    <div class="bg-item bg-shape"><svg viewBox="0 0 100 100"><use href="#shape-l"></use></svg></div>
+    <div class="bg-item bg-shape"><svg viewBox="0 0 100 100"><use href="#shape-curve"></use></svg></div>
+    <div class="bg-item bg-shape"><svg viewBox="0 0 100 100"><use href="#shape-spiral"></use></svg></div>
+    <div class="bg-item bg-shape"><svg viewBox="0 0 100 100"><use href="#shape-triangle"></use></svg></div>
+    <div class="bg-item bg-shape"><svg viewBox="0 0 100 100"><use href="#shape-asterisk"></use></svg></div>
+    <div class="bg-item bg-shape"><svg viewBox="0 0 100 100"><use href="#shape-l"></use></svg></div>
+    <div class="bg-item bg-shape"><svg viewBox="0 0 100 100"><use href="#shape-curve"></use></svg></div>
+    <div class="bg-item bg-shape"><svg viewBox="0 0 100 100"><use href="#shape-spiral"></use></svg></div>
+    <div class="bg-item bg-shape"><svg viewBox="0 0 100 100"><use href="#shape-triangle"></use></svg></div>
+    <div class="bg-item bg-shape"><svg viewBox="0 0 100 100"><use href="#shape-asterisk"></use></svg></div>
+    <div class="bg-item bg-shape"><svg viewBox="0 0 100 100"><use href="#shape-l"></use></svg></div>
+    <div class="bg-item bg-shape"><svg viewBox="0 0 100 100"><use href="#shape-curve"></use></svg></div>
+    <div class="bg-item bg-shape"><svg viewBox="0 0 100 100"><use href="#shape-spiral"></use></svg></div>
+    <div class="bg-item bg-shape"><svg viewBox="0 0 100 100"><use href="#shape-triangle"></use></svg></div>
+    <div class="bg-item bg-shape"><svg viewBox="0 0 100 100"><use href="#shape-asterisk"></use></svg></div>
+    <div class="bg-item bg-shape"><svg viewBox="0 0 100 100"><use href="#shape-l"></use></svg></div>
+    <div class="bg-item bg-shape"><svg viewBox="0 0 100 100"><use href="#shape-curve"></use></svg></div>
+    <div class="bg-item bg-shape"><svg viewBox="0 0 100 100"><use href="#shape-spiral"></use></svg></div>
+    <div class="bg-item bg-logo">vinci<br>play</div>
+    <div class="bg-item bg-logo">vinci<br>play</div>
+    <div class="bg-item bg-logo">vinci<br>play</div>
+    <div class="bg-item bg-logo">vinci<br>play</div>
+    <div class="bg-item bg-logo">vinci<br>play</div>
+</div>
+
+<div class="container">
+
+    <!-- Glowing Pink/Purple Backdrop for Banner -->
+    <div class="banner-backdrop">
+        <!-- Top 3D Animated Banner -->
+        <div class="banner-container"> 
+            <div class="scroll-wrapper">
+                <div class="logo-3d">VINCI PLAY</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3D Language Switcher -->
+    <div class="lang-switcher">
+        <button class="lang-btn active" id="btn-en" onclick="setLanguage('en')">EN</button>
+        <button class="lang-btn" id="btn-pl" onclick="setLanguage('pl')">PL</button>
+        <button class="lang-btn" id="btn-bn" onclick="setLanguage('bn')">BN</button>
+    </div>
+
+    <!-- Card 1: Issue Introduction -->
+    <div class="card tilt-card">
+        <!-- The Vinci Play Water Print -->
+        <div class="watermark">VINCI PLAY</div>
+
+        <div class="lang-content lang-en">
+            <strong>Subject:</strong> Urgent Review Required: Grinding Department Procedures<br><br>
+            Dear Sir,<br><br>
+            I would like to bring to your attention the ongoing issues we are experiencing in the grinding department. Please refer to the attached photo to see how the grinding is currently being performed.
+        </div>
+        <div class="lang-content lang-pl">
+            <strong>Temat:</strong> Pilny przegląd wymagany: Procedury w dziale szlifowania<br><br>
+            Szanowny Panie,<br><br>
+            Chciałbym zwrócić Pana uwagę na powtarzające się problemy, z jakimi mamy do czynienia w dziale szlifowania. Proszę zapoznać się z załączonym zdjęciem, aby zobaczyć, jak obecnie wykonywane jest szlifowanie.
+        </div>
+        <div class="lang-content lang-bn">
+            <strong>বিষয়:</strong> জরুরি পর্যালোচনা প্রয়োজন: গ্রাইন্ডিং বিভাগের পদ্ধতি<br><br>
+            প্রিয় স্যার,<br><br>
+            গ্রাইন্ডিং বিভাগে আমরা যে সমস্যাগুলোর সম্মুখীন হচ্ছি, সেদিকে আমি আপনার দৃষ্টি আকর্ষণ করতে চাই। বর্তমানে কীভাবে গ্রাইন্ডিং করা হচ্ছে তা দেখতে অনুগ্রহ করে সংযুক্ত ছবিটি দেখুন।
+        </div>
+    </div>
+
+    <!-- Card 2: Technical Consequences -->
+    <div class="card tilt-card">
+        <!-- The Vinci Play Water Print -->
+        <div class="watermark">VINCI PLAY</div>
+
+        <h2 class="lang-content lang-en">⚠️ Technical Consequences</h2>
+        <h2 class="lang-content lang-pl">⚠️ Konsekwencje Techniczne</h2>
+        <h2 class="lang-content lang-bn">⚠️ প্রযুক্তিগত ফলাফল</h2>
+        <div class="lang-content lang-en">
+            As you know, excessive grinding removes the protective top layer of the metal. This causes significant problems during sandblasting and negatively affects the final quality of the paint.
+        </div>
+        <div class="lang-content lang-pl">
+            Jak Pan wie, nadmierne szlifowanie usuwa górną warstwę ochronną metalu. Powoduje to znaczne problemy podczas piaskowania i negatywnie wpływa na końcową jakość powłoki lakierniczej.
+        </div>
+        <div class="lang-content lang-bn">
+            যেমনটি আপনি জানেন, অতিরিক্ত গ্রাইন্ডিং মেটালের উপরের প্রতিরক্ষামূলক স্তরটি সরিয়ে ফেলে। এটি স্যান্ডব্লাস্টিংয়ের সময় উল্লেখযোগ্য সমস্যা সৃষ্টি করে এবং রঙের চূড়ান্ত গুণমানকে নেতিবাচকভাবে প্রভাবিত করে।
+        </div>
+        <div class="image-box">
+            <img src="https://lh3.googleusercontent.com/d/117N9iHGEruMUegaA3R6bqBq2p6lvT9cC" alt="Current Grinding Method">
+            <p class="lang-content lang-en">📸 Current grinding performance</p>
+            <p class="lang-content lang-pl">📸 Obecny sposób szlifowania</p>
+            <p class="lang-content lang-bn">📸 বর্তমান গ্রাইন্ডিং পদ্ধতি</p>
+        </div>
+    </div>
+
+    <!-- Card 3: Previous Actions & QC -->
+    <div class="card tilt-card">
+        <!-- The Vinci Play Water Print -->
+        <div class="watermark">VINCI PLAY</div>
+
+        <h2 class="lang-content lang-en">📋 Previous Actions Taken</h2>
+        <h2 class="lang-content lang-pl">📋 Podjęte Wcześniej Działania</h2>
+        <h2 class="lang-content lang-bn">📋 পূর্বে গৃহীত পদক্ষেপ</h2>
+        <div class="lang-content lang-en">
+            I have personally explained the correct techniques to several workers. While some have improved, others continue to disregard the instructions. Additionally, the <strong>Quality Control</strong> team has not provided any guidance or enforcement on this matter.
+        </div>
+        <div class="lang-content lang-pl">
+            Osobiście tłumaczyłem prawidłowe techniki kilku pracownikom. Chociaż niektórzy się poprawili, inni nadal lekceważą instrukcje. Ponadto dział <strong>Kontroli Jakości</strong> nie wydał żadnych wytycznych ani nie egzekwuje procedur w tej sprawie.
+        </div>
+        <div class="lang-content lang-bn">
+            আমি ব্যক্তিগতভাবে বেশ কয়েকজন কর্মীকে সঠিক কৌশলগুলি বুঝিয়েছি। যদিও কেউ কেউ উন্নতি করেছে, অন্যরা নির্দেশাবলী উপেক্ষা করে চলেছে। উপরন্তু, <strong>কোয়ালিটি কন্ট্রোল</strong> টিম এই বিষয়ে কোনো নির্দেশনা বা পদক্ষেপ নেয়নি।
+        </div>
+    </div>
+
+    <!-- Card 4: Request & Sign-off -->
+    <div class="card tilt-card">
+        <!-- The Vinci Play Water Print -->
+        <div class="watermark">VINCI PLAY</div>
+
+        <div class="lang-content lang-en">
+            I would kindly request that you inform our Madam about this situation, so she can monitor the grinding process and ensure it is handled properly moving forward.<br><br>
+            Best regards,<br><br>
+            <strong>Subrata Mondal</strong><br>
+            Spray Painter & Sandblaster
+        </div>
+        <div class="lang-content lang-pl">
+            Bardzo proszę o poinformowanie naszej Pani Kierownik o tej sytuacji, aby mogła nadzorować proces szlifowania i upewnić się, że od teraz będzie on wykonywany prawidłowo.<br><br>
+            Z poważaniem,<br><br>
+            <strong>Subrata Mondal</strong><br>
+            Malarz Natryskowy i Piaskarz
+        </div>
+        <div class="lang-content lang-bn">
+            আমি বিনীতভাবে অনুরোধ করছি যে আপনি আমাদের ম্যাডামকে এই পরিস্থিতি সম্পর্কে জানান, যাতে তিনি গ্রাইন্ডিং প্রক্রিয়া পর্যবেক্ষণ করতে পারেন এবং ভবিষ্যতে এটি সঠিকভাবে পরিচালিত হয় তা নিশ্চিত করতে পারেন।<br><br>
+            বিনীত,<br><br>
+            <strong>সুব্রত মন্ডল</strong><br>
+            স্প্রে পেইন্টার এবং স্যান্ডব্লাস্টার
+        </div>
+    </div>
+
+</div>
+
+<!-- Interactive Engine -->
+<script>
+    // 1. Language Toggle Script
+    function setLanguage(lang) {
+        const allLangContent = document.querySelectorAll('.lang-content');
+        allLangContent.forEach(el => el.style.display = 'none');
+        const selectedLangContent = document.querySelectorAll('.lang-' + lang);
+        selectedLangContent.forEach(el => {
+            el.style.display = (el.tagName.toLowerCase() === 'span') ? 'inline' : 'block';
+        });
+        const allBtns = document.querySelectorAll('.lang-btn');
+        allBtns.forEach(btn => btn.classList.remove('active'));
+        const activeBtn = document.getElementById('btn-' + lang);
+        if (activeBtn) activeBtn.classList.add('active');
+    }
+
+    // 2. Wow Tech: Glowing Mouse Cursor
+    const cursorGlow = document.getElementById('cursorGlow');
+    document.addEventListener('mousemove', (e) => {
+        cursorGlow.style.left = e.clientX + 'px';
+        cursorGlow.style.top = e.clientY + 'px';
+    });
+
+    // 3. Wow Tech: Interactive 3D Card Hover Tilt
+    const tiltCards = document.querySelectorAll('.card');
+    tiltCards.forEach(card => {
+        card.addEventListener('mousemove', e => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left; 
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            
+            const rotateX = ((y - centerY) / centerY) * -5; 
+            const rotateY = ((x - centerX) / centerX) * 5;
+            
+            card.style.transform = `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+        });
+        
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = `perspective(1200px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+        });
+    });
+
+    window.onload = function() {
+        setLanguage('en');
+    };
+</script>
+
+</body>
+</html>
